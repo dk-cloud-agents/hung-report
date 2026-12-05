@@ -1,54 +1,102 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hung's report · zone 5 intervals</title><style>:root{--g:#1aa263;--r:#e0553f;--ink:#1f2421}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
- color:#1f2421;margin:0;background:#1aa263;transition:background .5s;padding-top:340px}
-.top{position:fixed;top:0;left:0;right:0;z-index:10;color:#fff;display:flex;flex-direction:column;
- align-items:center;justify-content:center;text-align:center;padding:30px 22px;transition:all .28s ease;background:inherit}
-body[scrolled] .top{flex-direction:row;justify-content:space-between;align-items:center;min-height:64px;padding:8px 24px}
-.avatar{width:120px;height:120px;border-radius:50%;border:3px solid rgba(255,255,255,.55);box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.tagline{margin-top:14px;font-size:14px;font-weight:600;opacity:.8;letter-spacing:.2px}
-.metric{margin-top:18px;line-height:1}
-.metric .n{font-size:92px;font-weight:800;letter-spacing:-3px}
-.metric .goal{font-size:32px;font-weight:700;opacity:.95;letter-spacing:-.5px}
-.bottom{background:#fff;padding:16px 20px 22px;border-top-left-radius:24px;border-top-right-radius:24px;box-shadow:0 -6px 24px rgba(0,0,0,.08)}
-.bars{display:flex;align-items:flex-end;gap:5px;height:120px;position:relative;padding-top:16px}
-.bar{flex:1;min-width:0;border-radius:6px 6px 2px 2px}
-.bar.ok{background:#22c55e}.bar.no{background:#e0553f}
-.goal-line{position:absolute;left:0;right:0;border-top:2px dashed #16a34a;opacity:.75}
-.xlabels{display:flex;gap:5px;margin-top:9px}
-.xlabels span{flex:1;text-align:center;font-size:8.5px;color:#a5aba5}
-.charttitle{margin:14px 0 8px;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:#8a8f8a;font-weight:800;text-align:center}
-.z2filter{margin:6px 0 14px;display:flex;justify-content:center}
-.z2filter button{font-size:12px;letter-spacing:.6px;font-weight:800;padding:7px 16px;background:#fff;color:#8a8f8a;cursor:pointer;font-family:inherit;border:2px solid #d8dcd8}
-.z2filter button:first-child{border-radius:999px 0 0 999px;border-right-width:1px}
-.z2filter button:last-child{border-radius:0 999px 999px 0;border-left-width:1px}
-.z2filter button.on{background:#1f2421;color:#fff;border-color:#1f2421}
-.divider{height:1px;background:#e6e8e6;margin:18px 0 12px}
-.footvar{margin-top:16px;text-align:center;font-size:11px;color:#8a8f8a;letter-spacing:.6px}
-</style></head><body><div class="top"><img class="avatar" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23e0e7ea%22/%3E%3C/svg%22><div class="tagline">Your week · Hung's report</div><div class="metric"><span class="n" id="num">390</span> <span class="goal" id="goal">min / 180 goal</span></div></div><div class="bottom"><div class="z2filter" role="group"><button id="bTotal" class="on" onclick="setFilter('total')">Total</button><button id="bZone" class="" onclick="setFilter('z2')">Zone 2</button><button id="bZ5i" class="" onclick="setFilter('z5')">Zone 5 intervals</button></div><div class="charttitle">Rolling 7-day total</div><div class="bars" id="bars"></div><div class="xlabels" id="labels"></div><div class="divider"></div><div class="charttitle">Daily endurance minutes</div><div class="bars" id="barsD"></div><div class="xlabels" id="labelsD"></div><div class="footvar">Variant B · Zone 5 intervals = one weekly 4×4 (≈16–24 hard min), goal band 15–30 min</div></div><script>const dates=["11-22","11-23","11-24","11-25","11-26","11-27","11-28","11-29","11-30","12-01","12-02","12-03","12-04","12-05"];const rolling=[192,222,230,178,168,191,179,213,218,227,269,293,288,390];const daily=[32,30,45,0,26,46,0,66,35,54,43,50,40,103];const z2daily=[32,30,42,0,16,16,0,55,31,21,38,28,8,22];const z2rolling=[138,168,188,136,132,149,137,159,160,139,177,189,181,203];const z5daily=[0,0,0,0,0,0,0,0,0,0,0,0,4,22];const z5rolling=[0,0,0,0,0,0,0,0,0,0,0,4,6,24];
-const GOAL=180;const PMIN=15,PMAX=30;
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your week · Hung's report</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{-webkit-text-size-adjust:100%;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:#1f2421; margin:0; background:#1aa263; transition:background .5s; padding-top:340px;}
+  .top{position:fixed; top:0; left:0; right:0; z-index:10; color:#fff;
+       display:flex; flex-direction:column; align-items:center; justify-content:center;
+       text-align:center; padding:30px 22px; transition:all .28s ease; overflow:hidden; background:inherit;}
+  .avatar{width:120px; height:120px; border-radius:50%; object-fit:cover;
+       border:3px solid rgba(255,255,255,.55); box-shadow:0 6px 20px rgba(0,0,0,.18);}
+  .tagline{margin-top:14px; font-size:14px; font-weight:600; opacity:.8; letter-spacing:.2px;}
+  .metric{margin-top:18px; line-height:1; text-align:center; color:#fff;}
+  .metric .n{font-size:92px; font-weight:800; letter-spacing:-3px; color:#fff;}
+  .metric .goal{font-size:32px; font-weight:700; opacity:.95; letter-spacing:-.5px; color:#fff;}
+  .bottom{background:#fff; padding:16px 20px 22px; border-top-left-radius:24px;
+       border-top-right-radius:24px; box-shadow:0 -6px 24px rgba(0,0,0,.08);}
+  .bars{display:flex; align-items:flex-end; gap:5px; height:120px; position:relative; padding-top:16px;}
+  .bar{flex:1; min-width:0; border-radius:6px 6px 2px 2px; position:relative;}
+  .bar.ok{background:#22c55e;} .bar.no{background:#e0553f;}
+  .goal-line{position:absolute; left:0; right:0; border-top:2px dashed #16a34a; opacity:.75;}
+  .xlabels{display:flex; gap:5px; margin-top:9px;}
+  .xlabels span{flex:1; text-align:center; font-size:8.5px; color:#a5aba5;}
+  .charttitle{margin:14px 0 8px; font-size:10px; letter-spacing:1.3px; text-transform:uppercase;
+       color:#8a8f8a; font-weight:800; text-align:center;}
+  .z2filter{margin:6px 0 14px; display:flex; justify-content:center;}
+  .z2filter button{font-size:12px; letter-spacing:.6px; font-weight:800; padding:7px 16px;
+       background:#fff; color:#8a8f8a; cursor:pointer; font-family:inherit; border:2px solid #d8dcd8;}
+  .z2filter button:first-child{border-radius:999px 0 0 999px; border-right-width:1px;}
+  .z2filter button:last-child{border-radius:0 999px 999px 0; border-left-width:1px;}
+  .z2filter button.on{background:#1f2421; color:#fff; border-color:#1f2421;}
+  .divider{height:1px; background:#e6e8e6; margin:18px 0 12px;}
+  .footvar{margin-top:16px; text-align:center; font-size:11px; color:#8a8f8a; letter-spacing:.6px;}
+</style></head>
+<body>
+  <div class="top">
+    <img class="avatar" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23e0e7ea%22/%3E%3C/svg%22>
+    <div class="tagline">Your week · Hung's report</div>
+    <div class="metric"><span class="n" id="num">390</span> <span class="goal" id="goal">min / 180 goal</span></div>
+  </div>
+  <div class="bottom">
+    <div class="z2filter" role="group">
+      <button id="bTotal" class="on" onclick="setFilter('total')">Total</button>
+      <button id="bZone" class="" onclick="setFilter('z2')">Zone 2</button>
+      <button id="bZ5i" class="" onclick="setFilter('z5')">Zone 5 intervals</button>
+    </div>
+    <div class="charttitle">Rolling 7-day total</div>
+    <div class="bars" id="bars"></div>
+    <div class="xlabels" id="labels"></div>
+    <div class="divider"></div>
+    <div class="charttitle">Daily endurance minutes</div>
+    <div class="bars" id="barsD"></div>
+    <div class="xlabels" id="labelsD"></div>
+    <div class="footvar">Variant B · Zone 5 intervals — goal &amp; goal-line at 24 min</div>
+  </div>
+<script>
+const GOAL=180, PEAK=24;
+const dates=["11-22","11-23","11-24","11-25","11-26","11-27","11-28","11-29","11-30","12-01","12-02","12-03","12-04","12-05"];
+const rolling=[192,222,230,178,168,191,179,213,218,227,269,293,288,390];
+const daily=[32,30,45,0,26,46,0,66,35,54,43,50,40,103];
+const z2daily=[32,30,42,0,16,16,0,55,31,21,38,28,8,22];
+const z2rolling=[138,168,188,136,132,149,137,159,160,139,177,189,181,203];
+const z5daily=[0,0,0,0,0,0,0,0,0,0,0,0,4,24];
+const z5rolling=[0,0,0,0,0,0,0,0,0,0,0,4,20,24];
 let mode='total';
-function setHeadline(shown,z5){if(z5){const hit=shown>=PMIN&&shown<=PMAX;document.body.style.background=hit?"#1aa263":"#e0553f";
- document.getElementById('num').textContent=shown;document.getElementById('goal').textContent="min / 15\u201330 peak";return;}
- const met=shown>=GOAL;document.body.style.background=met?"#1aa263":"#e0553f";
- document.getElementById('num').textContent=shown;document.getElementById('goal').textContent="min / "+GOAL+" goal";}
-function drawChart(id,values,threshold){const box=document.getElementById(id);const max=Math.max(...values,threshold)*1.1;
- box.innerHTML=values.map(v=>{const h=Math.max(Math.round(v/max*100),4);const ok=threshold>0&&v>=threshold;const cls=threshold>0?(ok?'ok':'no'):'ok';
- return `<div class="bar ${cls}" style="height:${h}%"></div>`;}).join('');
- if(threshold>0){const gl=document.createElement('div');gl.className='goal-line';const barH=box.clientHeight,padTop=parseFloat(getComputedStyle(box).paddingTop)||0;
-  const contentH=barH-padTop;gl.style.top=padTop+(1-threshold/max)*contentH+'px';box.appendChild(gl);}}
-function renderAll(){const z5=mode==='z5',z2=mode==='z2';
- const rollArr=z5?z5rolling:(z2?z2rolling:rolling);
- const dayArr=z5?z5daily:(z2?z2daily:daily);
- const th=z5?PMAX:GOAL;
- setHeadline(rollArr[rollArr.length-1],z5);
- drawChart('bars',rollArr,th);drawChart('barsD',dayArr,0);
- document.getElementById('labels').innerHTML=dates.map(d=>`<span>${d}</span>`).join('');
- document.getElementById('labelsD').innerHTML=dates.map(d=>`<span>${d}</span>`).join('');}
+function setHeadline(shown,peak){
+  if(peak){const hit=shown>=PEAK;document.body.style.background=hit?"#1aa263":"#e0553f";
+    document.getElementById('num').textContent=shown;
+    document.getElementById('goal').textContent="min / 24 goal";return;}
+  const met=shown>=GOAL;document.body.style.background=met?"#1aa263":"#e0553f";
+  document.getElementById('num').textContent=shown;
+  document.getElementById('goal').textContent="min / "+GOAL+" goal";
+}
+function drawChart(id,values,threshold){
+  const box=document.getElementById(id);const max=Math.max(...values,threshold)*1.1;
+  box.innerHTML=values.map(v=>{const h=Math.max(Math.round(v/max*100),4);
+    const ok=threshold>0&&v>=threshold;const cls=threshold>0?(ok?'ok':'no'):'ok';
+    return `<div class="bar ${cls}" style="height:${h}%"></div>`;}).join('');
+  if(threshold>0){const gl=document.createElement('div');gl.className='goal-line';
+    const barH=box.clientHeight,padTop=parseFloat(getComputedStyle(box).paddingTop)||0;
+    const contentH=barH-padTop;gl.style.top=padTop+(1-threshold/max)*contentH+'px';box.appendChild(gl);}
+}
+function renderAll(){
+  const peak=mode==='z5',z2=mode==='z2';
+  const rollArr=peak?z5rolling:(z2?z2rolling:rolling);
+  const dayArr=peak?z5daily:(z2?z2daily:daily);
+  const th=peak?PEAK:GOAL;
+  setHeadline(rollArr[rollArr.length-1],peak);
+  drawChart('bars',rollArr,th);drawChart('barsD',dayArr,0);
+  document.getElementById('labels').innerHTML=dates.map(d=>`<span>${d}</span>`).join('');
+  document.getElementById('labelsD').innerHTML=dates.map(d=>`<span>${d}</span>`).join('');
+}
 function setFilter(f){mode=f==='z5'?'z5':(f==='z2'?'z2':'total');
- document.getElementById('bTotal').classList.toggle('on',mode==='total');
- document.getElementById('bZone').classList.toggle('on',mode==='z2');
- document.getElementById('bZ5i').classList.toggle('on',mode==='z5');renderAll();}
+  document.getElementById('bTotal').classList.toggle('on',mode==='total');
+  document.getElementById('bZone').classList.toggle('on',mode==='z2');
+  document.getElementById('bZ5i').classList.toggle('on',mode==='z5');renderAll();}
 let INIT_MODE='total';
 setFilter(INIT_MODE);
-</script></body></html>
+</script>
+</body></html>
