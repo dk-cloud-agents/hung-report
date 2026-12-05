@@ -64,6 +64,7 @@ its target is met, red when missed — do not invent a third status color.
 ## 5. Number & copy rules
 - Whole minutes, no decimals. Goal for the base = `180`. Green/red follows the shown value vs goal.
 - Micro-labels are uppercase, letter-spaced, muted — never shouty.
+- **Naming is plain language, not abbreviations** (D K, 05.12.26): "Zone 2" not "Strict Z2", "Zone 5 intervals" not "VO₂max"/"Z5" — if a label needs decoding, it's wrong.
 - When offering variants, **name them in-page** (visible label) and repeat the names in chat.
 
 ## 6. Change discipline (the rule that makes this a "guide" and not decoration)
