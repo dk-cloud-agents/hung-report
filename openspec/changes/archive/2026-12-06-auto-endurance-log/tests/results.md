@@ -19,4 +19,4 @@ Executed: **24.11.26 (Europe/Berlin)** against the LIVE webhook receiver + the r
 - Two implementation bugs were caught and fixed during testing: (1) `values().append` wrote to the sheet's bottom and unit strings broke the live formulas (`#VALUE!`); (2) `pasteData` overwrote the existing top row instead of inserting — **this briefly destroyed the real 23.11 row (30.25 min), which was restored immediately** and the final code uses the deterministic `insertDimension + values().update` insert (re-verified: real row intact after the fixed insert).
 - All test rows were removed after verification; the sheet, markdown, dedup state, and published report are back to the clean real state (23.11 = 30.25 min, 24.11 rest day).
 
-**UX acceptance:** pending D K's live test (do a real walk → open Zones on the phone → confirm the report updated with the session).
+**UX acceptance:** **ACCEPTED by D K (05.12.26)** — live validation passed: a real workout was auto-logged end-to-end via the Zones app-open trigger; SCRUM-10 closed.

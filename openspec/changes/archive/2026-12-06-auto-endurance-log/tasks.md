@@ -30,7 +30,7 @@
 
 ## 7. Ship
 
-- [ ] 7.1 Present live result + test report to D K (paired); on her acceptance run `openspec archive auto-endurance-log` and mark SCRUM-10 Done.
+- [x] 7.1 Present live result + test report to D K (paired); on her acceptance run `openspec archive auto-endurance-log` and mark SCRUM-10 Done.
 
 ## Workflow follow-up
 
