@@ -3,14 +3,14 @@
 ## Sheet (Training Records)
 
 - **Endurance tab** gains col L `Auto-Z5 (min)` (mirrors col K `Auto-Z2`). `ingest_workout.py` writes `round(zones_sec.zone5 / 60, 1)` (empty when no zone-5 seconds). Backfill existing auto-logged rows from their stored payloads where available; manual rows stay empty (→ 0).
-- **Zone 2 Volume tab** gains:
-  - col F `Zone 5 (min)` — live formula, same pattern as col C: `SUMPRODUCT((Endurance!$A$2:$A$500=$A{r})*(Endurance!$L$2:$L$500<>"")*(Endurance!$L$2:$L$500+0))`
-  - col G `7-day Zone 5 (min)` — `=SUM(F{r}:F{end})` (same window as col E)
+- **Zone 2 Volume tab** gains (cols H/I — F/G are already the Volume-goal/Short-of-goal columns):
+  - col H `Zone 5 (min)` — live formula, same pattern as col C: `SUMPRODUCT((Endurance!$A$2:$A$500=$A{r})*(Endurance!$L$2:$L$500<>"")*(Endurance!$L$2:$L$500+0))`
+  - col I `7-day Zone 5 (min)` — `=SUM(H{r}:H{end})` (same window as col E)
   - `reconcile_daily.py` writes these in the deterministic rebuild (header row + formulas per absolute row).
 
 ## Publish pipeline
 
-- `publish_report.py` `read_weekly_series()` extended to also read cols F/G → emits `z5daily` (col F) and `z5rolling` (col G), newest-first, last 14 — same mechanics as `z2daily`/`z2rolling`. State-file sig dedup covers the new arrays automatically.
+- `publish_report.py` `read_weekly_series()` extended to also read cols F/G → emits `z5daily` (col H) and `z5rolling` (col I), newest-first, last 14 — same mechanics as `z2daily`/`z2rolling`. State-file sig dedup covers the new arrays automatically.
 
 ## Report template (UI — exactly the approved mockup B)
 

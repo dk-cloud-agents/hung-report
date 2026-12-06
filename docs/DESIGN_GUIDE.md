@@ -63,6 +63,7 @@ its target is met, red when missed — do not invent a third status color.
 
 ## 5. Number & copy rules
 - Whole minutes, no decimals. Goal for the base = `180`. Green/red follows the shown value vs goal.
+- **Peak goal (Zone 5 intervals view): 24 min hard intervals/week** — the Attia reconciliation (4×4 = 16 hard min, 4×6 ≈ 24; the "30–60 min" figure is session time including warm-up/recovery, not hard minutes). The headline and the dashed goal line switch to this only on the Zone 5 intervals segment; Total and Zone 2 keep 180.
 - Micro-labels are uppercase, letter-spaced, muted — never shouty.
 - **Naming is plain language, not abbreviations** (D K, 05.12.26): "Zone 2" not "Strict Z2", "Zone 5 intervals" not "VO₂max"/"Z5" — if a label needs decoding, it's wrong.
 - When offering variants, **name them in-page** (visible label) and repeat the names in chat.
