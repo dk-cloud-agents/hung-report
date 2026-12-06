@@ -28,6 +28,10 @@ Selecting the **Zone 5 intervals** segment SHALL switch the whole report to the 
 - **WHEN** the Zone 5 intervals segment is selected
 - **THEN** the rolling chart's dashed goal line sits at the 24-minute mark
 
+#### Scenario: Total and Zone 2 keep the volume goal
+- **WHEN** the **Total** or the **Zone 2** segment is selected
+- **THEN** the headline reads `<N> min / 180 goal` and the rolling chart's dashed goal line sits at 180 — the goal change happens ONLY on the Zone 5 intervals tab (headline number AND horizontal goal line switch together with the tab)
+
 #### Scenario: Zone 5 intervals view shows zone-5 series
 - **WHEN** the Zone 5 intervals segment is selected
 - **THEN** both charts render the zone-5 minutes series (per-day and trailing 7-day), not the volume or strict-Z2 series
