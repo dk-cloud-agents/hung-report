@@ -93,7 +93,8 @@
   <div class="bottom" id="bottom">
     <div class="z2filter" role="group" aria-label="Volume filter">
       <button id="bTotal" class="on" onclick="setFilter('total')">Total</button>
-      <button id="bZ2" class="" onclick="setFilter('z2')">Strict Z2</button>
+      <button id="bZ2" class="" onclick="setFilter('z2')">Zone 2</button>
+      <button id="bZ5" class="" onclick="setFilter('z5')">Zone 5 intervals</button>
     </div>
     <div class="charttitle">Rolling 7-day total</div>
     <div class="bars" id="bars"></div>
@@ -126,12 +127,23 @@ const daily = [30, 45, 0, 26, 46, 0, 66, 35, 54, 43, 50, 40, 103, 0];
 // same dates order as above. Populated at publish time.
 const z2daily = [30, 42, 0, 16, 16, 0, 55, 31, 21, 38, 28, 8, 22, 0];
 const z2rolling = [168, 188, 136, 132, 149, 137, 159, 160, 139, 177, 189, 181, 203, 148];
+// Zone 5 intervals series (same dates order) — populated at publish time from the sheet.
+const z5daily = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0];
+const z5rolling = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22];
 
 // NEW (zone-2-filter): 'total' = all endurance volume (default), 'z2' = strict
 // Zone 2 only. Default OFF every load; the choice is NOT persisted.
 let mode = 'total';
 
-function setHeadline(shown){
+function setHeadline(shown, peak){
+  if (peak) {
+    // Zone 5 intervals mode: own goal (24 min hard/week) — green when met
+    const met = shown >= 24;
+    document.body.style.background = met ? "#1aa263" : "#e0553f";
+    document.getElementById('num').textContent = shown;
+    document.getElementById('goal').textContent = "min / 24 goal";
+    return;
+  }
   const met = shown >= GOAL;
   // background: green = goal hit, red = goal missed (follows the shown value)
   document.body.style.background = met ? "#1aa263" : "#e0553f";
@@ -190,11 +202,11 @@ document.addEventListener('click', e => {
 // tooltips, and the linked 7-day selection from scratch (innerHTML wipes
 // prior DOM bindings, so everything is re-bound each time).
 function renderAll(){
-  const useZ2 = mode === 'z2';
-  const rollArr = useZ2 ? z2rolling : rolling;
-  const dayArr  = useZ2 ? z2daily  : daily;
-  setHeadline(rollArr[rollArr.length - 1]);
-  drawChart('bars',  rollArr, GOAL, true);
+  const useZ2 = mode === 'z2', useZ5 = mode === 'z5';
+  const rollArr = useZ2 ? z2rolling : (useZ5 ? z5rolling : rolling);
+  const dayArr  = useZ2 ? z2daily  : (useZ5 ? z5daily  : daily);
+  setHeadline(rollArr[rollArr.length - 1], useZ5);
+  drawChart('bars',  rollArr, useZ5 ? 24 : GOAL, true);
   drawChart('barsD', dayArr,  0,    false);
   document.getElementById('labels').innerHTML = dates.map(d => `<span>${d}</span>`).join('');
   document.getElementById('labelsD').innerHTML = dates.map(d => `<span>${d}</span>`).join('');
@@ -273,9 +285,10 @@ document.addEventListener('click', e => {
 
 // === zone-2-filter: apply/remove the strict-Z2 view ===
 function setFilter(f){
-  mode = (f === 'z2') ? 'z2' : 'total';
+  mode = (f === 'z5') ? 'z5' : (f === 'z2') ? 'z2' : 'total';
   document.getElementById('bTotal').classList.toggle('on', mode === 'total');
   document.getElementById('bZ2').classList.toggle('on', mode === 'z2');
+  document.getElementById('bZ5').classList.toggle('on', mode === 'z5');
   renderAll();
 }
 setFilter('total');   // default OFF on every load (choice not persisted)
