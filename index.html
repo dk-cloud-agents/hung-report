@@ -118,18 +118,18 @@
 <script>
 const GOAL = 180;
 // Data: date + trailing-7-day total minutes. Update these to keep the report fresh.
-const dates   = ["12-05", "12-06", "12-07", "12-08", "12-09", "12-10", "12-11", "12-12", "12-13", "12-14", "12-15", "12-16", "12-17", "12-18"];
-const rolling = [390, 365, 330, 332, 290, 240, 199, 128, 87, 121, 107, 121, 173, 173];
+const dates   = ["12-06", "12-07", "12-08", "12-09", "12-10", "12-11", "12-12", "12-13", "12-14", "12-15", "12-16", "12-17", "12-18", "12-19"];
+const rolling = [365, 330, 332, 290, 240, 199, 128, 87, 121, 107, 121, 173, 173, 142];
 // Per-day endurance total minutes for the SAME dates as above (Zone 2 Volume col B).
 // populate at publish time — keep aligned one-to-one with dates[]/rolling[].
-const daily = [103, 41, 0, 56, 0, 0, 0, 31, 0, 35, 42, 14, 52, 0];
+const daily = [41, 0, 56, 0, 0, 0, 31, 0, 35, 42, 14, 52, 0, 0];
 // Strict Zone 2 series (Zone 2 Volume col C per-day, col E 7-day rolling) —
 // same dates order as above. Populated at publish time.
-const z2daily = [22, 32, 0, 29, 0, 0, 0, 1, 0, 31, 20, 3, 49, 0];
-const z2rolling = [203, 181, 150, 158, 120, 92, 83, 62, 30, 61, 52, 55, 104, 104];
+const z2daily = [32, 0, 29, 0, 0, 0, 1, 0, 31, 20, 3, 49, 0, 0];
+const z2rolling = [181, 150, 158, 120, 92, 83, 62, 30, 61, 52, 55, 104, 104, 103];
 // Zone 5 intervals series (same dates order) — populated at publish time from the sheet.
-const z5daily = [22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-const z5rolling = [22, 22, 22, 22, 22, 22, 22, 0, 0, 0, 0, 0, 0, 0];
+const z5daily = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+const z5rolling = [22, 22, 22, 22, 22, 22, 0, 0, 0, 0, 0, 0, 0, 0];
 
 // NEW (zone-2-filter): 'total' = all endurance volume (default), 'z2' = strict
 // Zone 2 only. Default OFF every load; the choice is NOT persisted.
