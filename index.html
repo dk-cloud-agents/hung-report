@@ -119,10 +119,10 @@
 const GOAL = 180;
 // Data: date + trailing-7-day total minutes. Update these to keep the report fresh.
 const dates   = ["12-12", "12-13", "12-14", "12-15", "12-16", "12-17", "12-18", "12-19", "12-20", "12-21", "12-22", "12-23", "12-24", "12-25"];
-const rolling = [128, 87, 121, 107, 121, 173, 173, 142, 170, 177, 135, 189, 169, 189];
+const rolling = [128, 87, 121, 107, 121, 173, 173, 142, 170, 177, 135, 189, 169, 215];
 // Per-day endurance total minutes for the SAME dates as above (Zone 2 Volume col B).
 // populate at publish time — keep aligned one-to-one with dates[]/rolling[].
-const daily = [31, 0, 35, 42, 14, 52, 0, 0, 28, 42, 0, 68, 31, 20];
+const daily = [31, 0, 35, 42, 14, 52, 0, 0, 28, 42, 0, 68, 31, 47];
 // Strict Zone 2 series (Zone 2 Volume col C per-day, col E 7-day rolling) —
 // same dates order as above. Populated at publish time.
 const z2daily = [1, 0, 31, 20, 3, 49, 0, 0, 21, 27, 0, 29, 11, 14];
@@ -297,7 +297,7 @@ setFilter('total');   // default OFF on every load (choice not persisted)
 // date | avg HR (bpm) | speed (km/h) — newest first. Log the 30-min-window avg
 // HR when a session was longer than 30 min; longer sessions without a valid
 // 30-min-window HR are excluded (eligibility rule).
-const EVALS = [{ d: "15.11", hr: 120, kmh: 3.3 }, { d: "12.11", hr: 137, kmh: 3.3 }, { d: "08.11", hr: 127, kmh: 3.3 }, { d: "30.10", hr: 138, kmh: 3.3 }, { d: "29.10", hr: 136, kmh: 3.3 }, { d: "18.08", hr: 112, kmh: 3.0 }];
+const EVALS = [{ d: "15.11", hr: 120, kmh: 3.3 }, { d: "12.11", hr: 137, kmh: 3.3 }, { d: "08.11", hr: 127, kmh: 3.3 }, { d: "30.10", hr: 138, kmh: 3.3 }, { d: "29.10", hr: 136, kmh: 3.3 }];
 (function renderEvals(){
   const list = document.getElementById('evallist');
   if (!EVALS.length) { list.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#a5aba5;padding:10px;">No evals yet</td></tr>'; return; }
